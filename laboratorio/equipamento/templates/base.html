@@ -1,0 +1,60 @@
+{% load static %} {# Carrega a biblioteca de tags do Bootstrap #} 
+{% load django_bootstrap5 %}
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <title>Laboratorio</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {# Inclui o CSS e JS do Bootstrap #} {% bootstrap_css %}
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}" />
+  </head>
+
+  <body>
+    <div class="container">
+     
+      <div class ='d-flex gap-3'>
+
+        <h3>
+          <a href="{%url 'equipamentos:principal'%}"class ='text-decoration-none'>
+
+            Laboratorio de equipamentos</h3>
+          </a>
+      
+        {% if user.is_authenticated %}
+
+        <p>Olá, {{ user.username }}!</p>
+        
+        <form action="{% url 'sistema:logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit" class="btn btn btn-outline-danger ml-0">
+            Sair
+          </button>
+        </form>
+
+        {% else %}
+        <a href="{% url 'sistema:login' %}" class="btn btn-outline-primary">
+          Entrar
+        </a>
+        {% endif %}
+      </div>
+        <nav class="nav nav-bar gap-3">
+        <a class="text-decoration-none" href="{%url 'equipamentos:principal'%}">Inicio</a>
+        <a class="text-decoration-none" href="{%url 'equipamentos:lista'%}"
+          >Equipamentos</a>
+        <a class="text-decoration-none" href="{% url 'equipamentos:minhas_solicitacoes' %}">Minhas solicitações</a>
+      </nav> 
+
+        <h2>{% block titulo_pagina %} {% endblock %}</h2>
+        {% block conteudo %}
+        <!-- Conteúdo específico de cada página -->
+        {% endblock %}
+      
+    </div>
+    {% bootstrap_javascript %}
+    <hr />
+    <footer>
+      <p>Laboratorio de equipamentos © 2026</p>
+    </footer>
+  </body>
+</html>

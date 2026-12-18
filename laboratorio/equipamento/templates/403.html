@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block titulo_pagina %}Acesso não permitido{% endblock titulo_pagina %}
+
+{% block conteudo %}
+<div class="alert alert-warning">
+  <p>Seu usuário não possui permissão para acessar esta página.</p>
+  <a href="{% url 'equipamentos:principal' %}" class="btn btn-primary">Voltar à página principal</a>
+</div>
+{% endblock conteudo %}

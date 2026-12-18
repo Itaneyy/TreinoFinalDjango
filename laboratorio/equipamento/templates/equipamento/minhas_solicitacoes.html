@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block titulo_pagina %}Minhas solicitações{% endblock titulo_pagina %}
+
+{% block conteudo %}
+{% if lista %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Equipamento</th>
+      <th>Data e hora</th>
+      <th>Situação</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for solicitacao in lista %}
+    <tr>
+      <td>{{ solicitacao.equipamento.nome }}</td>
+      <td>{{ solicitacao.data_solicitacao|date:"d/m/Y H:i" }}</td>
+      <td>{% if solicitacao.atendida %}Atendida{% else %}Pendente{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="alert alert-warning" role="alert">
+  Você ainda não possui solicitações.
+</div>
+{% endif %}
+
+<a href="{% url 'equipamentos:principal' %}" class="btn btn-outline-secondary">Voltar à página principal</a>
+{% endblock conteudo %}
